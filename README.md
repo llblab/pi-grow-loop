@@ -8,7 +8,7 @@ The agent owns scope, evidence, priority, safety, and the decision to continue o
 
 ## Quick Start
 
-Requires Pi `0.80.4` or newer for the settled-agent lifecycle event.
+Requires Pi `1.0.0` or newer; the settled-agent lifecycle event remains the continuation boundary.
 
 Install from npm:
 

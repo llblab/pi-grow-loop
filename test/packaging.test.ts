@@ -14,6 +14,7 @@ import {
 import packageJson from "../package.json" with { type: "json" };
 
 test("package metadata uses only Pi-supported compiled resources", async () => {
+  assert.equal(packageJson.peerDependencies["@earendil-works/pi-coding-agent"], ">=1.0.0");
   assert.deepEqual(packageJson.pi.extensions, ["./dist/pi-grow-loop/index.js"]);
   assert.deepEqual(packageJson.pi.skills, ["./dist/skills"]);
   assert.equal("sourceExtensions" in packageJson.pi, false);

@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.9.0: Pi 1.0 Baseline and Package Licensing
+
+- `Licensing`: Includes the MIT LICENSE in source checkouts and npm packages, preserving existing author attribution.
+- `Pi Baseline`: Requires Pi 1.0.0 or newer, with aligned peer metadata, dependency locks and package tests. Settled-event scheduling, interruption, continuation status and optional Telegram mirroring are unchanged.
 
 ## 0.8.2: Filterable Skills and drift-safe Git installs
 
