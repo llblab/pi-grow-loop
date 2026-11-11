@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0: Composable Skill Loops
+
+- `Skill Loops`: Extends the agent protocol to repeat a selected skill through `<skill> loop` requests, retaining scope, evidence, permissions, and human-input gates across the existing continuation prompt. `grow loop` keeps While True as the default; other skill loops need no artificial backlog and stop when no useful next pass remains.
+- `Active Drying`: Bundles Active Drying for standalone bounded refinement or repeated `active drying loop` / `drying loop` passes that lower carrying cost without weakening capability or guarantees. Growth and drying remain complementary, not automatically alternating. Migrating users should keep only one discoverable `active-drying` owner and reload Skills.
+- `Interrupt Window`: Restarts the full continuation delay when scheduling checks observe busy or pending-message state during a countdown, preserving cancellation and same-turn rescheduling. Scheduler checks use isolated native mock timers instead of wall-clock sleeps and assertion polling.
+- `Known Limitation`: Package-managed checkouts inside auto-discovery extension directories can still re-enable filtered Skills through source discovery; the remaining correction is tracked in `BACKLOG.md`.
+
 ## 0.9.0: Pi 1.0 Baseline and Package Licensing
 
 - `Licensing`: Includes the MIT LICENSE in source checkouts and npm packages, preserving existing author attribution.

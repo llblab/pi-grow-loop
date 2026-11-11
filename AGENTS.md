@@ -9,20 +9,22 @@
 - `Release Heading Format`: `CHANGELOG.md` release sections use second-level headings in the form `## MAJOR.MINOR.PATCH: Release Summary`, with a compact Title Case summary such as `Initial Release`.
 - `Release-Level Changelog`: `CHANGELOG.md` records final release outcomes, not raw iteration telemetry or superseded internal steps. Keep entries linear, domain-tagged, and coherent for a release reader.
 - `Docs Directory Purpose`: Create `docs/` only when there are multiple project documentation pages that need an index. A lone extra README under `docs/` is unnecessary; the root `README.md` is the human entrypoint.
-- `Boundary Clarity`: Keep meta-loop decision, worker iteration, and runtime trigger separate.
-- `Scope-First Activation`: Grow Loop locks the concrete user-focus scope. While True alone resolves and validates its canonical open-work surface under the worker's source-of-truth protocol; Grow Loop retains that result and decides continuation from the handoff rather than repeating discovery.
-- `Lexical Intent Precedence`: An explicitly named protocol selects its exact behavior. Standalone `while-true` runs only the portable worker; standalone `grow-loop` selects the meta-protocol; `while true | grow loop` is reserved for runtime continuation.
+- `Boundary Clarity`: Keep meta-loop decision, worker iteration, and runtime trigger separate. Skill routing, scope retention, and no-op decisions are agent instructions, not runtime-enforced guarantees.
+- `Growth And Drying`: Grow useful capability and dry accidental carrying cost: complementary pressures that sharpen the project's essence. Neither feature accumulation nor fewer lines is the objective; preserve obligations and require evidenced value. Do not add automatic alternation, quotas, or a second scheduler.
+- `Evidence Boundary`: Text-contract tests prove that instructions are present; loader tests prove discoverability; runtime tests prove exercised scheduling behavior. None alone proves model adherence across live skill-loop turns. Keep known implementation gaps in `BACKLOG.md`, not hidden behind normative guarantees.
+- `Scope-First Activation`: Grow Loop locks the concrete user-focus scope and selected skill. While True alone resolves and validates its canonical open-work surface; other skills retain their own evidence and need no backlog merely to loop. Grow Loop consumes the result and owns continuation, not domain execution.
+- `Lexical Intent Precedence`: An explicitly named protocol selects its exact behavior. A standalone skill request runs one bounded pass; `<skill> loop` selects Grow Loop with that skill. `grow loop` defaults to While True for growth; `active drying loop` and `drying loop` select Active Drying for lower carrying cost with preserved capability. `while true | grow loop` resumes the locked skill from context, never silently resetting it. Quoted examples and informational mentions do not request execution.
 - `Structural Routing`: When no protocol is named, route by delegated execution shape and checkpoint topology, never by verbs, work categories, prompt length, apparent size, or internal step count. One coherent change with one natural validation/reporting boundary remains ordinary execution; a concrete outcome may select Grow Loop when it benefits from multiple independently useful validated slices and visible continuation checkpoints. Bootstrapping a canonical backlog from an explicit requested outcome is decomposition, not speculative work invention.
 - `Stop Honesty`: Exact proof-of-stop is better than simulated autonomous momentum.
 
 ## Concept
 
-`pi-grow-loop` is a semantic loop-engineering layer for agent-owned, visible, interruptible continuation from real project state. The runtime exposes one `grow_loop` scheduling tool with an optional `after_seconds` delay; the agent retains semantic ownership of scope, evidence, priority, safety, and continuation. The `grow-loop` skill decides whether another iteration should run, and the portable `while-true` skill performs one bounded worker pass.
+`pi-grow-loop` is a semantic loop-engineering layer for agent-owned, visible, interruptible continuation from real project state. The runtime exposes one `grow_loop` scheduling tool with an optional `after_seconds` delay; the agent retains semantic ownership of scope, evidence, priority, safety, and continuation. The `grow-loop` skill decides whether another iteration should run; the selected skill performs one bounded pass. The default `while-true` worker advances project growth, while `active-drying` reduces carrying cost without weakening capability or guarantees.
 
 ## Boundaries
 
 - `grow-loop` skill owns continuation semantics: continue or stop.
-- Routing selects the protocol before worker execution: explicit names override inference; otherwise concrete iterative tasks may select Grow Loop when multiple validated slices and visible checkpoints are useful.
+- Routing selects the protocol and skill before execution: explicit skill-loop intent overrides inference; otherwise concrete iterative tasks may select Grow Loop when multiple validated slices and visible checkpoints are useful. Preserve the selected skill across checkpoints and stop if it cannot be recovered. Growth and drying are complementary, not an automatic alternating cycle; no loop overrides a skill's permissions or human-input gates.
 - `while-true` skill owns only one portable worker pass: discover one canonical work surface, including neutral `Canonical open work: <path>` declarations from relevant project-local delivery instructions, assess reality, reconcile the plan, assemble one bounded validation cohort, execute independent low-coupling tasks with per-task falsification, run shared validation, and hand off. It batches by default when diagnosis remains clear and falls back to a single task for coupled, ordered, large, high-risk, or ambiguous work. A standalone invocation must not activate or call a continuation scheduler. It must not own continuation, user-stop semantics, command phrases, runtime tools, status text, or extension-specific controls; `grow-loop` plus `grow_loop` own sequential continuation only after Grow Loop was selected.
 - `grow_loop` tool only schedules the next visible iteration; its optional `after_seconds` argument accepts `3` through `3600` and defaults to `3`; the minimum preserves an operator-interrupt window before every continuation. Scheduling is idle-deferred: the tool first waits until Pi is idle and no user messages are pending, then starts the configured countdown and sends the compact trigger `while true | grow loop` only if Pi is still idle and no user messages are pending. A longer delay may serve as a continuation timer while asynchronous work finishes. The agent chooses it from evidence about expected remaining duration and reassesses after every wake; the one-hour maximum is exceptional rather than a polling default. If the runtime becomes busy during the countdown, the tool returns to deferred waiting instead of queueing a hidden follow-up. Status shows deferred scheduling as `grow-loop ∞N` with the iteration number in warning color, countdown as `grow-loop Ns`, and active iterations as `grow-loop ∞N` with the iteration number dimmed; `N` is monotonic within the extension instance and advances once per turn that arms a deferred iteration; repeated tool calls in that turn only replace the delay while retaining the same iteration number.
 - There is no slash-command control surface. Any ordinary user prompt exits the active runtime rhythm by clearing pending scheduling and hiding loop status; restart/continuation intent belongs to the agent and Grow Loop skill, not to a runtime latch or regex.
@@ -38,18 +40,19 @@ index.ts                       source-checkout composition root
 dist/pi-grow-loop/index.js     packaged compiled entrypoint
 dist/skills                    packaged Skill root
 skills/grow-loop/SKILL.md      meta-loop protocol
-skills/while-true/SKILL.md     worker-loop protocol baseline
+skills/while-true/SKILL.md     default growth worker
+skills/active-drying/SKILL.md  portable carrying-cost refinement lens
 README.md                      human entrypoint
 BACKLOG.md                     open work
 CHANGELOG.md                   completed delivery history
 ```
 
-## Evolution Path
+## Evolution Rules
 
-1. Keep the MVP as one no-argument tool.
-2. Let the skills dogfood themselves on this extension.
+1. Keep one narrow scheduling tool; optional delay does not make it a domain executor.
+2. Let the skills dogfood themselves on this extension without inventing work to sustain a loop.
 3. Add state only if real runs prove it is necessary.
-4. Preserve the separation: decision in skill, execution in while-true, triggering in tool.
+4. Preserve the separation: continuation in Grow Loop, domain execution in the selected skill, triggering in the tool.
 5. Preserve exact named entrypoints while allowing natural multi-slice tasks to bootstrap a truthful backlog and select Grow Loop automatically.
 
 ## Style
@@ -59,4 +62,4 @@ CHANGELOG.md                   completed delivery history
 - Prefer small, inspectable TypeScript over framework or actor dependencies.
 - Use concise operator copy.
 - Keep prompt contracts explicit and bounded.
-- Record completed growth evidence in `CHANGELOG.md`; keep `BACKLOG.md` clean and limited to unresolved work.
+- Record meaningful completed outcomes in `CHANGELOG.md`; keep `BACKLOG.md` clean and limited to unresolved work.

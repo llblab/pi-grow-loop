@@ -165,7 +165,7 @@ test("Pi resolver distinguishes an auto checkout from a filtered package install
 
 test("package includes package-version-independent bundled skills", async () => {
   const skills = await readdir("skills");
-  assert.deepEqual(skills.sort(), ["grow-loop", "while-true"]);
+  assert.deepEqual(skills.sort(), ["active-drying", "grow-loop", "while-true"]);
   for (const skill of skills) {
     const source = await readFile(`skills/${skill}/SKILL.md`, "utf8");
     const compiled = await readFile(`dist/skills/${skill}/SKILL.md`, "utf8");
@@ -218,11 +218,41 @@ test("grow-loop consumes the worker cohort handoff without reinterpreting batchi
   const meta = await readFile("skills/grow-loop/SKILL.md", "utf8");
   assert.match(meta, /while-true.*alone resolves and validates the canonical open-work surface/);
   assert.match(meta, /\[Handoff\]\(\.\.\/while-true\/SKILL\.md#handoff\)/);
-  assert.match(meta, /without redoing worker implementation analysis/);
+  assert.match(meta, /consume its result without redoing its analysis/);
   assert.match(meta, /evaluates the cohort handoff as one checkpoint/);
   assert.match(meta, /does not reinterpret its batching/);
   assert.doesNotMatch(meta, /GCFMOS|FMOS/);
   assert.doesNotMatch(meta, /Relative path:|External reference:|Portfolio pointer:/);
+});
+
+test("skill-loop routing keeps standalone requests and domain gates distinct", async () => {
+  const meta = await readFile("skills/grow-loop/SKILL.md", "utf8");
+  const description = meta.match(/^description: (.+)$/m)?.[1];
+  assert.ok(description);
+  assert.ok(description.length <= 1024);
+  for (const prompt of ["active drying loop", "drying loop", "brain storm loop"]) {
+    assert.ok(description.includes(prompt));
+    assert.ok(meta.includes(`\`${prompt}\``));
+  }
+  assert.match(meta, /standalone skill request without loop intent runs one bounded pass and stops/);
+  assert.match(meta, /Mentioning a loop in code, quoting an example, or discussing this protocol is not an execution request/);
+  assert.match(meta, /Other skill loops use their own evidence and do not need a backlog merely to loop/);
+  assert.match(meta, /cannot turn unanswered questions into invented user decisions or implementation approval/);
+  assert.match(meta, /Do not schedule around a question that requires the user\x27s answer/);
+});
+
+test("skill-loop continuation retains selection without changing the runtime trigger", async () => {
+  const meta = await readFile("skills/grow-loop/SKILL.md", "utf8");
+  const drying = await readFile("skills/active-drying/SKILL.md", "utf8");
+  assert.match(meta, /it resumes the locked skill, not necessarily `while-true`/);
+  assert.match(meta, /If that selection cannot be recovered, stop rather than defaulting to `while-true`/);
+  assert.match(meta, /If it is missing or ambiguous, request the smallest missing input; do not substitute another skill/);
+  assert.match(meta, /not an automatic alternating cycle/);
+  assert.match(meta, /A repeated signature with only unchanged reads, checks, or blocker restatement is terminal no-op evidence/);
+  assert.match(drying, /This is an optimization lens, not an execution controller/);
+  assert.match(drying, /Without an enclosing controller, complete the bounded request and stop/);
+  assert.match(drying, /Preserve required behavior, public contracts, data, compatibility, accessibility, security/);
+  assert.doesNotMatch(drying, /grow_loop/);
 });
 
 test("compiled and source runtimes resolve the optional Telegram sibling from their own depth", () => {

@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { afterEach, describe, it, mock } from "node:test";
+import { afterEach, beforeEach, describe, it, mock } from "node:test";
 import growLoopExtension, {
   buildGrowLoopPrompt,
   formatGrowLoopTelegramValue,
 } from "../index.ts";
+
+const COUNTDOWN_TICK_MS = 5;
 
 function createHarness(options: { idle?: boolean; pending?: boolean } = {}) {
   const state = {
@@ -46,7 +48,7 @@ function createHarness(options: { idle?: boolean; pending?: boolean } = {}) {
   };
   growLoopExtension(pi as any, {
     followUpDelayMs: 10,
-    countdownTickMs: 5,
+    countdownTickMs: COUNTDOWN_TICK_MS,
     registerTelegramStatusLine: (provider) => {
       telegramProvider = provider;
       return () => {
@@ -82,28 +84,20 @@ function createHarness(options: { idle?: boolean; pending?: boolean } = {}) {
   };
 }
 
-function wait(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+// Step through polling boundaries so timeouts use their actual countdown start.
+function advance(ms: number) {
+  for (let elapsed = 0; elapsed < ms; elapsed += COUNTDOWN_TICK_MS) {
+    mock.timers.tick(Math.min(COUNTDOWN_TICK_MS, ms - elapsed));
+  }
 }
 
-async function waitFor(assertion: () => void, timeoutMs = 100) {
-  const startedAt = Date.now();
-  let lastError: unknown;
-  while (Date.now() - startedAt < timeoutMs) {
-    try {
-      assertion();
-      return;
-    } catch (error) {
-      lastError = error;
-      await wait(5);
-    }
-  }
-  if (lastError) throw lastError;
-  assertion();
-}
+beforeEach(() => {
+  mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: 0 });
+});
 
 afterEach(() => {
   mock.restoreAll();
+  mock.timers.reset();
 });
 
 describe("grow-loop helpers", () => {
@@ -149,18 +143,17 @@ describe("grow_loop tool runtime", () => {
     const result = await harness.executeTool();
     assert.equal(result.details.iteration, 1);
     assert.equal(result.details.delayMs, 10);
-    await waitFor(() =>
-      assert.deepEqual(harness.sent, [
-        { content: "while true | grow loop", options: undefined },
-      ]),
-    );
+    advance(25);
+    assert.deepEqual(harness.sent, [
+      { content: "while true | grow loop", options: undefined },
+    ]);
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
   });
   it("delays continuation by the requested after_seconds", async () => {
     const harness = createHarness({ idle: true });
     const result = await harness.executeTool("tool", { after_seconds: 3 });
     assert.equal(result.details.delayMs, 3000);
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     await harness.shutdown();
   });
@@ -168,7 +161,7 @@ describe("grow_loop tool runtime", () => {
     const harness = createHarness({ idle: true });
     const first = await harness.executeTool("first");
     assert.equal(first.details.iteration, 1);
-    await wait(25);
+    advance(25);
     const delivered = harness.sent.at(-1);
     assert.deepEqual(delivered, {
       content: "while true | grow loop",
@@ -181,18 +174,18 @@ describe("grow_loop tool runtime", () => {
     assert.deepEqual(inputResult, { action: "continue" });
     const second = await harness.executeTool("second");
     assert.equal(second.details.iteration, 2);
-    await wait(25);
+    advance(25);
     assert.equal(harness.sent.length, 2);
     assert.equal(harness.latestStatus(), "grow-loop ∞2");
   });
   it("defers the grace countdown while user messages are pending", async () => {
     const harness = createHarness({ pending: true });
     await harness.executeTool();
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
     harness.state.pending = false;
-    await wait(25);
+    advance(25);
     assert.deepEqual(harness.sent, [
       { content: "while true | grow loop", options: undefined },
     ]);
@@ -200,11 +193,11 @@ describe("grow_loop tool runtime", () => {
   it("waits for the session to become idle before starting the grace countdown", async () => {
     const harness = createHarness({ idle: false });
     await harness.executeTool();
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
     harness.state.idle = true;
-    await wait(25);
+    advance(25);
     assert.deepEqual(harness.sent, [
       { content: "while true | grow loop", options: undefined },
     ]);
@@ -218,7 +211,7 @@ describe("grow_loop tool runtime", () => {
       second.content[0].text,
       "\nTool grow_loop was already called this turn. Iteration #1 remains scheduled; delay updated to 0.01s",
     );
-    await wait(25);
+    advance(25);
     assert.equal(harness.sent.length, 1);
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
   });
@@ -232,7 +225,7 @@ describe("grow_loop tool runtime", () => {
       const harness = createHarness({ idle: true });
       await harness.executeTool();
       await harness.input(prompt);
-      await wait(25);
+      advance(25);
       harness.assertNoPromptSent();
       assert.equal(harness.latestStatus(), undefined);
       const next = await harness.executeTool();
@@ -243,14 +236,15 @@ describe("grow_loop tool runtime", () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool();
     await harness.input("stop from bridge", "extension");
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     assert.equal(harness.latestStatus(), undefined);
   });
   it("exempts only the expected own prompt from extension-input cancellation", async () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool();
-    await waitFor(() => assert.equal(harness.sent.length, 1));
+    advance(25);
+    assert.equal(harness.sent.length, 1);
     await harness.input(buildGrowLoopPrompt(), "extension");
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
     await harness.input("What changed through the bridge?", "extension");
@@ -259,25 +253,54 @@ describe("grow_loop tool runtime", () => {
   it("returns to deferred waiting if the session becomes busy during the grace countdown", async () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool();
-    await wait(8);
+    advance(8);
     harness.state.idle = false;
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
     harness.state.idle = true;
-    await waitFor(() =>
+    advance(25);
+    assert.deepEqual(harness.sent, [
+      { content: "while true | grow loop", options: undefined },
+    ]);
+  });
+  for (const blocker of ["busy", "pending"] as const) {
+    it(`restarts the full grace window after a transient ${blocker} state`, async () => {
+      const harness = createHarness();
+      await harness.executeTool("tool", { after_seconds: 3 });
+      advance(5);
+      advance(1000);
+      if (blocker === "busy") harness.state.idle = false;
+      else harness.state.pending = true;
+      advance(5);
+      assert.equal(harness.latestStatus(), "grow-loop ∞1");
+      harness.assertNoPromptSent();
+      advance(1000);
+      harness.state.idle = true;
+      harness.state.pending = false;
+      advance(5);
+      assert.equal(harness.latestStatus(), "grow-loop 3.0s");
+      advance(990);
+      harness.assertNoPromptSent();
+      advance(2009);
+      harness.assertNoPromptSent();
+      advance(1);
       assert.deepEqual(harness.sent, [
         { content: "while true | grow loop", options: undefined },
-      ]),
-    );
-  });
+      ]);
+      assert.equal(harness.latestStatus(), "grow-loop ∞1");
+      advance(10000);
+      assert.equal(harness.sent.length, 1);
+      await harness.shutdown();
+    });
+  }
   it("user input cancels an already-created grace timeout and hides status", async () => {
     for (const prompt of ["stop", "pause grow loop", "What changed?"]) {
       const harness = createHarness({ idle: true });
       await harness.executeTool();
-      await wait(8);
+      advance(8);
       await harness.input(prompt);
-      await wait(25);
+      advance(25);
       harness.assertNoPromptSent();
       assert.equal(harness.latestStatus(), undefined);
     }
@@ -285,10 +308,10 @@ describe("grow_loop tool runtime", () => {
   it("repeated scheduling cancels an already-created grace timeout without incrementing", async () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool("first");
-    await wait(8);
+    advance(8);
     const second = await harness.executeTool("second");
     assert.equal(second.details.iteration, 1);
-    await wait(25);
+    advance(25);
     assert.deepEqual(harness.sent, [
       { content: "while true | grow loop", options: undefined },
     ]);
@@ -297,16 +320,17 @@ describe("grow_loop tool runtime", () => {
   it("session shutdown cancels an already-created grace timeout and clears status", async () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool();
-    await wait(8);
+    advance(8);
     await harness.shutdown();
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     assert.equal(harness.latestStatus(), undefined);
   });
   it("keeps active status through a low-level agent end and clears it once settled", async () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool();
-    await waitFor(() => assert.equal(harness.sent.length, 1));
+    advance(25);
+    assert.equal(harness.sent.length, 1);
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
     await harness.agentEnd();
     assert.equal(harness.latestStatus(), "grow-loop ∞1");
@@ -316,7 +340,8 @@ describe("grow_loop tool runtime", () => {
   it("preserves deferred status when the settling iteration scheduled its successor", async () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool("first");
-    await waitFor(() => assert.equal(harness.sent.length, 1));
+    advance(25);
+    assert.equal(harness.sent.length, 1);
     await harness.input(buildGrowLoopPrompt(), "extension");
     harness.state.idle = false;
     await harness.executeTool("second");
@@ -328,7 +353,7 @@ describe("grow_loop tool runtime", () => {
     const harness = createHarness({ idle: true });
     await harness.executeTool();
     await harness.shutdown();
-    await wait(25);
+    advance(25);
     harness.assertNoPromptSent();
     assert.equal(harness.latestStatus(), undefined);
   });
@@ -341,7 +366,8 @@ describe("grow_loop tool runtime", () => {
       value: "∞1",
     });
     harness.state.idle = true;
-    await waitFor(() => assert.equal(harness.sent.length, 1));
+    advance(25);
+    assert.equal(harness.sent.length, 1);
     assert.deepEqual(harness.telegramStatus(), {
       label: "Grow Loop",
       value: "∞1",

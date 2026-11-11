@@ -22,7 +22,6 @@ type PendingIteration = {
   interval: Timer;
   timeout?: Timer;
   countdownStartedAt?: number;
-  countdownDelayMs?: number;
 };
 
 export interface GrowLoopTelegramProgress {
@@ -196,18 +195,24 @@ function scheduleIteration(
 ): PendingIteration {
   statusDeferred(ctx, iteration);
   const pending = {} as PendingIteration;
+  const deferCountdown = () => {
+    if (pending.timeout) clearTimeout(pending.timeout);
+    pending.timeout = undefined;
+    pending.countdownStartedAt = undefined;
+    statusDeferred(ctx, iteration);
+  };
   pending.interval = setInterval(() => {
+    if (!ctx.isIdle() || ctx.hasPendingMessages()) {
+      if (pending.countdownStartedAt !== undefined) deferCountdown();
+      return;
+    }
     if (pending.countdownStartedAt === undefined) {
-      if (!ctx.isIdle() || ctx.hasPendingMessages()) return;
       pending.countdownStartedAt = Date.now();
-      pending.countdownDelayMs = options.followUpDelayMs;
       statusCountdown(ctx, options.followUpDelayMs / 1000);
       pending.timeout = setTimeout(() => {
         pending.timeout = undefined;
         if (!ctx.isIdle() || ctx.hasPendingMessages()) {
-          pending.countdownStartedAt = undefined;
-          pending.countdownDelayMs = undefined;
-          statusDeferred(ctx, iteration);
+          deferCountdown();
           return;
         }
         clearPending();
@@ -330,7 +335,7 @@ export default function growLoopExtension(
     promptSnippet:
       "Schedule the next Grow Loop iteration after an optional delay.",
     promptGuidelines: [
-      "Use grow_loop when the Grow Loop skill decides another while-true iteration should run; omit after_seconds for the default 3-second delay.",
+      "Use grow_loop when the Grow Loop skill decides another bounded pass of the selected skill should run; omit after_seconds for the default 3-second delay.",
       "Increase grow_loop after_seconds from 3 up to 3600 when continuation should wait for asynchronous work; never shorten the 3-second operator-interrupt window.",
       "Choose grow_loop after_seconds from evidence about the expected remaining wait, then reassess after each wake instead of repeating the previous delay mechanically.",
       "To stop, do not call grow_loop; finish with a concise stop proof.",
