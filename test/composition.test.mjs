@@ -29,6 +29,9 @@ test('operator contracts separate a bounded pass from an optional visible succes
   const loop = read('loop/SKILL.md');
   assert.match(loop, /deferred self-prompt.*same session.*cancel/);
   assert.match(loop, /at most one successor/);
+  assert.match(loop, /optional correction.*when to reconsider/);
+  assert.match(loop, /correction alone never justifies another pass/);
+  assert.match(loop, /recheck it against current evidence and intent.*not authority/);
   assert.match(loop, /unavailable.*resumable checkpoint/);
   assert.match(loop, /delivery is unknown; do not retry/);
   assert.match(loop, /cannot be recovered, stop/);

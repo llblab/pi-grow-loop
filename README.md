@@ -33,7 +33,7 @@ These are ordinary prompts, not slash commands or a parser. A standalone pass do
 
 - **Combine perspectives:** `grow + drying` evaluates one result for both capability and cost. It does not execute the task twice.
 - **Order stages:** `A then B` uses A's verified result only if B's prerequisites and permissions are satisfied. A proposal is not approval.
-- **Repeat a composition:** `while true grow + drying loop` puts one executor in charge of the pass and leaves a single continuation decision to `loop`. Stop or redirect with ordinary user input.
+- **Repeat a composition:** `while true grow + drying loop` puts one executor in charge of the pass and leaves a single continuation decision to `loop`. Stop or redirect with ordinary user input. If a pass exposes a recurring mistake, the checkpoint can suggest a correction and say when to reconsider it. This advice never authorizes more work.
 
 ### What happens without a scheduler?
 

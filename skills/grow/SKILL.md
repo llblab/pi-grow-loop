@@ -24,7 +24,7 @@ Compare the strongest unchanged or simpler alternative with plausible moves:
 
 - **Unlock or amplify:** Expose an already supported path, remove the binding constraint, or let one validated operation serve several needs.
 - **Compose:** Reuse a result at another decision boundary. Check meaning, freshness, failure behavior, recipient and permission, not only compatible data shapes. Prefer independent components connected through a narrow existing contract.
-- **Generalize:** Replace special cases with a common operation only when real uses or a distinct invariant justify it. A mechanism that makes future capabilities cheaper must demonstrate that advantage on an actual second change.
+- **Generalize:** Replace special cases with a common operation only when real uses or a distinct invariant justify it. A mechanism that makes future capabilities cheaper must demonstrate that advantage on an actual second change. Compare the work that change requires before and after, including upkeep of the shared mechanism.
 
 Look across layers when useful: a working agreement, interface, data source and existing event may together remove a manual step. Follow a demonstrated bottleneck rather than enumerating every possible combination.
 

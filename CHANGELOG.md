@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1: Corrective Checkpoints
+
+- `loop` can carry one evidence-based correction across passes and say when to reconsider it. Recheck the advice on resumption; it cannot authorize another pass.
+- `grow` compares the cost of a real second change before and after generalization, including ongoing upkeep.
+
 ## 1.0.0: Four Portable Skills and a Pi Discovery Bridge
 
 - **Composition:** Use `grow` to develop a useful capability and `drying` to cut carrying cost without weakening guarantees. `while-true` organizes one validated pass. `loop` decides whether another visible pass is justified. Combine methods on one result with `+`, or sequence verified stages with `then`.

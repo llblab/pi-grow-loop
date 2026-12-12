@@ -22,6 +22,8 @@ Use the native result. Compare substantive changes, evidence, remaining work and
 
 Continue only if the latest user intent allows it, the pass produced useful evidence, and a specific valuable next step is safe and feasible within scope. Preparation before a gate must reduce real risk. Stop at completion, repeated no-op, unresolved decision, exhausted preparation, untrustworthy state or a regression requiring a strategy change. Never manufacture work, bypass a question, expand authority or automatically switch methods. A user stop overrides queued continuation: no more work until explicit restart.
 
+Check the process as well as the result. If evidence shows a mistake likely to recur, add one optional correction to the checkpoint: what happened, what to try instead and when to reconsider. For example: “Two passes repeated the same trace. Reuse it unless the inputs or question change.” A correction alone never justifies another pass. On resumption, recheck it against current evidence and intent; it is advice, not authority. Omit it when there is no useful signal.
+
 ## Carry the next step
 
 1. Finish useful in-turn work within the selected pass. If another pass is justified, proactively use a **deferred self-prompt** capability: a callable operation that visibly resumes this same session after work settles, lets operator input cancel or supersede it, and does not interrupt the current response. Select by advertised effect, schema and cancellation guarantees, not name. Prefer the narrowest compatible operation. Immediate steering, passive reminders, saved but inactive definitions and unrelated job completions do not qualify.
