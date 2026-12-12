@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const root = new URL('../skills/', import.meta.url);
+const read = file => readFileSync(new URL(file, root), 'utf8');
+const names = ['loop', 'while-true', 'grow', 'drying'];
+const operators = new Set(['loop', 'while-true']);
+
+test('portable entrypoints expose their roles and resolve their own references', () => {
+  for (const name of names) {
+    const path = `${name}/SKILL.md`;
+    const body = read(path);
+    const [, header, instructions] = body.split(/^---$/m);
+    assert.equal(header.match(/^name: (.*)$/m)?.[1], name);
+    assert.equal(/^meta: true$/m.test(header), operators.has(name));
+    const description = header.split('description: >')[1].trim().replace(/\s+/g, ' ');
+    assert.ok(description.length <= 1024 && description.length > 0);
+    assert.equal(description.startsWith('Meta-skill'), operators.has(name));
+    assert.doesNotMatch(body, /\b(?:pi-actors|grow_loop|actors_spawn|actors_tool_register|notify)\b|\/home\//i);
+    for (const [, ref] of instructions.matchAll(/\]\(([^)]+)\)/g)) {
+      assert.match(ref, /^references\/[\w-]+\.md$/);
+      assert.ok(read(`${name}/${ref}`).trim(), ref);
+    }
+  }
+});
+
+test('operator contracts separate a bounded pass from an optional visible successor', () => {
+  const loop = read('loop/SKILL.md');
+  assert.match(loop, /deferred self-prompt.*same session.*cancel/);
+  assert.match(loop, /at most one successor/);
+  assert.match(loop, /unavailable.*resumable checkpoint/);
+  assert.match(loop, /delivery is unknown; do not retry/);
+  assert.match(loop, /cannot be recovered, stop/);
+  assert.match(loop, /user stop overrides/);
+  const worker = read('while-true/SKILL.md');
+  assert.match(worker, /Do not start a second cohort/);
+  assert.match(worker, /Review-only stays read-only/);
+  assert.match(worker, /standalone invocation never schedules/);
+  assert.match(read('grow/SKILL.md'), /Remove each claimed essential participant/);
+  assert.match(read('drying/SKILL.md'), /No-op is a valid winner/);
+});

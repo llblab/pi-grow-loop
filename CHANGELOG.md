@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0: Four Portable Skills and a Pi Discovery Bridge
+
+- **Composition:** Use `grow` to develop a useful capability and `drying` to cut carrying cost without weakening guarantees. `while-true` organizes one validated pass. `loop` decides whether another visible pass is justified. Combine methods on one result with `+`, or sequence verified stages with `then`.
+- **Breaking change from 0.10.0:** The extension only registers Skills. It no longer provides the `grow_loop` tool, countdown, status mirror or automatic wake-ups. Automatic continuation requires a separate compatible host capability. Without one, finish the bounded pass and leave a resumable checkpoint. Stay on `0.10.0` if you require the bundled scheduler.
+- **Migration:** Replace `grow-loop` with `loop` and `active-drying` with `drying` in Skill commands and filters. Include `grow` for growth and keep `while-true` for planned execution. The ordinary prompts `grow loop` and `drying loop` remain valid. Remove duplicate copies, reload Pi and verify the four names.
+- **Discovery:** Pi packages retain their manifest filters, including when installed inside an extension directory. Bare user and trusted project checkouts, including symlinks, contribute Skills on startup and reload. The npm archive ships one copy under `dist/skills/` with all references. Other hosts can use those directories directly.
+- **Packaging:** Ships the registration hook as a single native JavaScript file. The gallery and README share the repository banner; no banner copy, compiler output declarations or tests are shipped.
+
 ## 0.10.0: Composable Skill Loops
 
 - `Skill Loops`: Extends the agent protocol to repeat a selected skill through `<skill> loop` requests, retaining scope, evidence, permissions, and human-input gates across the existing continuation prompt. `grow loop` keeps While True as the default; other skill loops need no artificial backlog and stop when no useful next pass remains.

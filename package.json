@@ -1,15 +1,15 @@
 {
   "name": "@llblab/pi-grow-loop",
-  "version": "0.10.0",
+  "version": "1.0.0",
   "private": false,
-  "description": "Semantic loop-engineering for agent-owned, visible, interruptible continuation in Pi",
+  "description": "Compose four portable Agent Skills in Pi: grow, drying, while-true and loop. Includes a registration-only extension.",
   "keywords": [
     "pi-package",
     "pi-extension",
     "grow-loop",
-    "loop-engineering",
-    "agentic",
-    "automation",
+    "agent-skills",
+    "skill-composition",
+    "refactoring",
     "skills"
   ],
   "type": "module",
@@ -26,25 +26,18 @@
     "node": ">=22.19.0"
   },
   "scripts": {
-    "check": "node -e \"await import('./dist/pi-grow-loop/index.js'); console.log('pi-grow-loop: extension import ok')\"",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test test/*.test.ts",
-    "audit": "npm audit --omit=peer",
     "build": "node scripts/build-dist.mjs",
     "build:check": "node scripts/build-dist.mjs --check",
-    "pack:dry": "npm pack --dry-run",
-    "validate": "npm run build:check && npm run test && npm run typecheck && npm run check && npm run audit && npm run pack:dry",
-    "prepack": "npm run build"
+    "test": "node --test test/*.test.mjs",
+    "audit": "npm audit --omit=peer",
+    "pack:check": "node --test test/packaging.test.mjs",
+    "validate": "npm test && npm run audit",
+    "prepack": "node scripts/build-dist.mjs --check"
   },
   "files": [
     "LICENSE",
-    "banner.jpg",
-    "index.ts",
     "dist",
-    "skills",
     "README.md",
-    "AGENTS.md",
-    "BACKLOG.md",
     "CHANGELOG.md"
   ],
   "pi": {
@@ -57,11 +50,6 @@
     "image": "https://raw.githubusercontent.com/llblab/pi-grow-loop/main/banner.jpg"
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": ">=1.0.0",
-    "typebox": "*"
-  },
-  "devDependencies": {
-    "@types/node": "latest",
-    "typescript": "latest"
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
   }
 }
