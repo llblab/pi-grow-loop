@@ -1,7 +1,7 @@
 ---
 name: drying
 description: >
-  Reduce carrying cost while preserving capabilities and guarantees. Use for drying, active drying, architectural distillation and cost-of-change reduction beyond DRY. Guard a proposed change or refine an existing system in one bounded pass. Audit requests stay read-only; standalone work does not self-schedule.
+  Reduce carrying cost while preserving capabilities and guarantees. Use for drying, architectural distillation, cost-of-change reduction and strategic reflection when new evidence challenges a plan or the work itself. Guard a proposed change or refine an existing system in one bounded pass. Audit requests stay read-only; standalone work does not self-schedule.
 ---
 
 # Drying
@@ -10,7 +10,7 @@ Active drying exposes the project's muscle: useful capability, explicit invarian
 
 The objective is **lower carrying cost per unit of useful capability**, not fewer lines or maximum abstraction. Prefer deleting the reason for complexity to exist over rearranging it. Semantic density means a reader recovers behavior and invariants from fewer independent concepts and fewer places — never compressed syntax, hidden conventions or clever code.
 
-Drying banks surplus; it does not decide what new capability to buy with it.
+Apply the same test to work already built and work still planned. Drying banks surplus; it does not decide what new capability to buy with it.
 
 ## Authority and Composition
 
@@ -30,6 +30,16 @@ Select from intent; state the mode only when it prevents ambiguity. Mode selects
 - **Refinement — after growth:** find and implement the strongest justified improvements in the requested project or subsystem when authorized. Work in coherent, independently verifiable slices, not a repository-wide rewrite. Without an explicit target, use the active project's current work as the boundary and say so.
 
 An audit applies either mode without mutations. Neither mode requires changes when the existing design wins.
+
+## Strategic reflection
+
+When evidence overturns a premise, several tasks point to one cause, or repeated effort stops changing decisions, pause before doing more. **Starting today with what we now know, would we choose the same route to the same goal?** Follow the impact from the current step back through the plan to the strategy only as far as the evidence reaches. A routine step needs no ceremony.
+
+- Name the changed fact, the assumption it affects and the decision that another measurement or change could alter. Ignore sunk effort. Consider the agent’s own repeated reads, checks, handoffs and reporting as work too.
+- Compare staying the course with the cheapest credible alternative: remove the need, address a common cause, combine work or redirect effort to a stronger constraint. Include transition costs and the best argument for continuing. Keep the route if it still wins; a blocked or expensive obligation is not obsolete.
+- Preserve the goal, mandatory gates and scope. Changes to them require owner approval. Within existing authority, revise the canonical plan or return the proposed change to its owner; in review-only work, recommend only. Keep valid evidence, dependencies and unresolved obligations visible. A plan-only change counts as progress when verified against affected consumers and acceptance criteria, not when it merely reorders prose.
+
+For a material pivot, give the owner the evidence, what to keep or change, and what would reverse the decision. For example, if several failing comparisons used a biased instrument, check that instrument against a control before tuning each component. Repeat only affected comparisons, retaining any required independent qualification.
 
 ## 1. Establish Obligations, Cost and Evidence
 

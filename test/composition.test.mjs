@@ -7,6 +7,18 @@ const read = file => readFileSync(new URL(file, root), 'utf8');
 const names = ['loop', 'while-true', 'grow', 'drying'];
 const operators = new Set(['loop', 'while-true']);
 
+test('strategic drying challenges the route without taking over execution', () => {
+  const [, header, body] = read('drying/SKILL.md').split(/^---$/m);
+  assert.match(header, /strategic reflection/);
+  assert.match(body, /starting today.*same route/i);
+  assert.match(body, /decision.*another measurement/i);
+  assert.match(body, /goal.*mandatory gates.*owner approval/i);
+  assert.match(body, /plan-only.*verified/i);
+  const worker = read('while-true/SKILL.md');
+  assert.match(worker, /before selecting planned work.*route/i);
+  assert.match(worker, /same owner across passes/);
+});
+
 test('portable entrypoints expose their roles and resolve their own references', () => {
   for (const name of names) {
     const path = `${name}/SKILL.md`;

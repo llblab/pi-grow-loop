@@ -25,9 +25,15 @@ Run `/reload` in an existing session. Check for four unique names in the Skill l
 | Skill | Question | Example request |
 | --- | --- | --- |
 | [grow](dist/skills/grow/SKILL.md) | What useful outcome becomes possible? | `grow: find the bottleneck in our import flow; analysis only` |
-| [drying](dist/skills/drying/SKILL.md) | What can we simplify without losing a guarantee? | `drying: simplify the parser while preserving the public API` |
+| [drying](dist/skills/drying/SKILL.md) | What can we simplify or stop doing without losing a guarantee? | `drying: simplify the parser while preserving the public API` |
 | [while-true](dist/skills/while-true/SKILL.md) | What can be done and verified together in one pass? | `while true: advance BACKLOG.md` |
 | [loop](dist/skills/loop/SKILL.md) | Is another visible pass warranted? | `grow loop: complete the import plan` |
+
+For a strategic pause, try:
+
+> drying: Knowing what we know now, would we still follow this plan? Identify work that no longer changes a decision, what must stay, and what evidence would change your recommendation. Read only.
+
+With `while true grow + drying loop`, new evidence can change the next task rather than just add another backlog item. For example, if one shared check explains three failures, verify that check before commissioning three rewrites. A verified plan correction can be the entire result of a pass. It does not change the goal, waive required checks or authorize another pass.
 
 These are ordinary prompts, not slash commands or a parser. A standalone pass does not schedule another. To select a Skill explicitly in Pi, use e.g. `/skill:while-true advance BACKLOG.md`.
 

@@ -16,7 +16,7 @@ Bind scope, outcome, permissions, constraints and acceptance evidence. Reality o
 - **Planned execution:** Use one canonical source. A trusted `Canonical open work: <path or external reference>` in applicable delivery instructions takes precedence. Resolve relative paths from the declaring file. For declarations, competing sources, stale pointers or feature-local ownership, apply [work-source rules](references/work-source.md). Otherwise use the nearest actively maintained backlog, plan, roadmap, TODO or release checklist governing this scope. Bootstrap a plan from an explicit delegated outcome, concrete failed check or verified requirement only when conventions permit. If no trustworthy basis exists, stop with the smallest missing input.
 - **Direct composition:** For a self-contained request with no plan obligations, use the requested result and acceptance conditions directly. Do not create a backlog just to combine methods. Do not use this path to bypass an existing work owner.
 
-Reconcile the plan before selecting planned work: close what is satisfied, narrow, split or retarget what changed, defer lower priorities, and identify gates. Preserve the same owner across passes unless user direction or verified ownership changes. An empty plan is not permission to expand scope.
+Reconcile the plan before selecting planned work. If evidence challenges the route, apply justified revisions within your authority before choosing the next task. Close what is satisfied, narrow, split or retarget what changed, defer lower priorities, and identify gates. Preserve the same owner across passes unless user direction or verified ownership changes. An empty plan is not permission to expand scope.
 
 ## Decompose and compose
 

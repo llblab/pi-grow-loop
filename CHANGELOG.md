@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0: Strategic Reflection
+
+- `drying` now challenges planned work as well as existing complexity. When evidence changes, compare the current route with alternatives, including removing unnecessary investigation or agent overhead.
+- `while-true` applies justified plan corrections before selecting the next task. A verified plan change can stand on its own without code edits. Goals, required checks, read-only boundaries and control of continuation stay intact.
+
 ## 1.0.1: Corrective Checkpoints
 
 - `loop` can carry one evidence-based correction across passes and say when to reconsider it. Recheck the advice on resumption; it cannot authorize another pass.
