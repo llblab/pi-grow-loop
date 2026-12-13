@@ -1,55 +1,85 @@
-# pi-grow-loop
+# Grow Loop
 
-![pi-grow-loop](https://raw.githubusercontent.com/llblab/pi-grow-loop/main/banner.jpg)
+![Grow Loop](https://raw.githubusercontent.com/llblab/pi-grow-loop/main/banner.jpg)
 
-Four portable Agent Skills for developing a project in verifiable steps. The Pi extension registers Skills only. It adds no tool, command, timer or background process.
+**Give a coding agent a goal, a way to check progress, and permission to question the plan.** Grow Loop is a set of four portable Agent Skills. Use one for a single task or combine them for longer work that you can interrupt and redirect.
 
-**Upgrading from 0.10.0?** The built-in scheduler is gone. [Check the migration steps](#upgrading-from-0100) before updating an unattended workflow.
+Suppose your backlog says “rewrite three slow importers.” A trace shows all three spend most of their time waiting on the same lookup. Would you still start with three rewrites?
+
+`grow` looks for the change that helps users. `drying` asks which work the new evidence makes unnecessary. `while-true` organizes one verified pass. `loop` decides whether another pass is worth requesting.
+
+[Quick start](#quick-start) · [Worked example](#worked-example) · [Prompt guide](#prompt-guide) · [Continuation](#when-does-the-agent-continue) · [Upgrading from 0.10.0](#upgrading-from-0100)
 
 ## Quick start
 
-With Pi ≥1.0.0 and Node ≥22.19.0, choose **one** installation:
+For **Pi ≥1.0.0** with **Node ≥22.19.0**, install the package:
 
 ```sh
 pi install npm:@llblab/pi-grow-loop
-# Or install from Git:
-pi install git:github.com/llblab/pi-grow-loop
 ```
 
-Run `/reload` in an existing session. Check for four unique names in the Skill list. For a first, read-only exercise, try:
+Run `/reload` in an existing session. Check that `grow`, `drying`, `while-true` and `loop` each appear once. Start with a read-only prompt in your project:
 
-> grow + drying: trace one slow step in this project. Which existing capability could remove it without adding maintenance work? Propose one check. Do not edit files.
+> drying: If we started today with what we now know, would we still follow this plan? Point to one assumption worth checking, the cheapest way to check it, and what you would do differently. Do not edit files.
 
-## Choose a Skill
+No backlog is needed for a self-contained request. For planned work, name the source of truth if there is more than one plausible plan.
 
-| Skill | Question | Example request |
-| --- | --- | --- |
-| [grow](dist/skills/grow/SKILL.md) | What useful outcome becomes possible? | `grow: find the bottleneck in our import flow; analysis only` |
-| [drying](dist/skills/drying/SKILL.md) | What can we simplify or stop doing without losing a guarantee? | `drying: simplify the parser while preserving the public API` |
-| [while-true](dist/skills/while-true/SKILL.md) | What can be done and verified together in one pass? | `while true: advance BACKLOG.md` |
-| [loop](dist/skills/loop/SKILL.md) | Is another visible pass warranted? | `grow loop: complete the import plan` |
+**Before leaving a task unattended:** the Pi extension only registers Skills. It provides no scheduler, tools or background process. [Automatic continuation needs host support](#when-does-the-agent-continue). Coming from 0.10.0? [Read the migration notes first](#upgrading-from-0100).
 
-For a strategic pause, try:
+## Worked example
 
-> drying: Knowing what we know now, would we still follow this plan? Identify work that no longer changes a decision, what must stay, and what evidence would change your recommendation. Read only.
+Here is how the importer example could play out. The prompts are ordinary language, not a command grammar.
 
-With `while true grow + drying loop`, new evidence can change the next task rather than just add another backlog item. For example, if one shared check explains three failures, verify that check before commissioning three rewrites. A verified plan correction can be the entire result of a pass. It does not change the goal, waive required checks or authorize another pass.
+**1. Test the premise before spending the budget.**
 
-These are ordinary prompts, not slash commands or a parser. A standalone pass does not schedule another. To select a Skill explicitly in Pi, use e.g. `/skill:while-true advance BACKLOG.md`.
+> grow + drying: Compare the three importers in BACKLOG.md. Trace one representative input through each. Which change could improve all three? Report your evidence and one way to disprove it. Analysis only.
 
-- **Combine perspectives:** `grow + drying` evaluates one result for both capability and cost. It does not execute the task twice.
-- **Order stages:** `A then B` uses A's verified result only if B's prerequisites and permissions are satisfied. A proposal is not approval.
-- **Repeat a composition:** `while true grow + drying loop` puts one executor in charge of the pass and leaves a single continuation decision to `loop`. Stop or redirect with ordinary user input. If a pass exposes a recurring mistake, the checkpoint can suggest a correction and say when to reconsider it. This advice never authorizes more work.
+If the lookup is slow in only one importer, keep the others out of scope. If it dominates all three, check whether repeated lookups are actually equivalent before proposing reuse.
 
-### What happens without a scheduler?
+**2. Authorize a bounded change.**
 
-All four Skills remain available. The agent can complete a bounded pass and leave a checkpoint with the verified result, remaining work and next step. Resume manually if useful. No wake-up is implied.
+> while true grow + drying: Reduce repeated lookups within one import. Keep tenant isolation, output order and error behavior unchanged. Compare lookup counts on the same fixtures, run the existing tests and update BACKLOG.md. Stop after one pass. No deployment.
 
-Automatic continuation requires a separate, active host capability that can send a visible follow-up to the same session after work settles and can be superseded by user input. An immediate message, reminder or unconfirmed receipt is not a scheduled pass. Validate interruption in your host before relying on it. The Skills describe agent behavior; the bridge does not enforce it.
+A useful result might show fewer lookups for duplicate rows, unchanged behavior for unique rows and a passing cross-tenant test. Fewer lookups alone do not prove a faster import. If the evidence rules out reuse, a verified correction to the plan can be the right result without a code change.
+
+**3. Repeat only if there is useful work left.**
+
+> while true grow + drying loop: Continue the import work in BACKLOG.md. Keep the same constraints. Stop when the acceptance checks pass, progress stalls or a data-policy decision is needed. Leave a checkpoint after each pass.
+
+To redirect: “Pause the performance work. Explain the cross-tenant case before editing anything else.”
+
+## Prompt guide
+
+| What you need | Try this |
+| --- | --- |
+| [Grow](dist/skills/grow/SKILL.md) — improve a useful outcome | `grow: help users recover a failed upload without starting over` |
+| [Drying](dist/skills/drying/SKILL.md) — simplify the system or reconsider the route | `drying: which planned migrations can we avoid while preserving compatibility? Read only.` |
+| [While True](dist/skills/while-true/SKILL.md) — execute one bounded pass | `while true: complete the next independent fixes in BACKLOG.md and validate them together` |
+| [Loop](dist/skills/loop/SKILL.md) — repeat a method with a stop condition | `drying loop: simplify the parser until no further change pays for itself; preserve the API` |
+
+- **`A + B`** applies two perspectives to one result. It does not run the task twice.
+- **`A then B`** orders stages. The second stage needs verified inputs and permission of its own. A proposal is not approval.
+- **`while true` alone is one pass**, even if it includes several tasks. Add `loop` to request repetition. To select a Skill explicitly in Pi, try `/skill:while-true advance BACKLOG.md`.
+
+### When should the plan change?
+
+A failed premise, several tasks with one cause, or an investigation that no longer changes a decision are reasons to pause. Drying also considers the agent’s own repeated checks, handoffs and reporting. Routine steps need no extra ceremony.
+
+A useful course correction says **what changed, which work still matters, and what evidence would reverse the decision**. Keep the current route if it still wins. The agent can revise the plan within its authority; it cannot silently change your goal, waive required checks or turn a review into implementation.
+
+## When does the agent continue?
+
+After a useful pass, `loop` can request **one visible follow-up**. The host must support deferred delivery to the same session after work settles, with user input able to cancel or supersede it. A request being accepted is not proof of delivery. Test interruption before relying on automation.
+
+Without that capability, all four Skills still work. The agent leaves a checkpoint instead of promising a wake-up. For example:
+
+> **Verified:** duplicate rows now share a lookup within one tenant. **Open:** retries after a timeout. **Next:** replay the timeout fixture before changing retry behavior. **Stop if:** the fix requires storing data across imports.
+
+Resume manually with “Continue from the import checkpoint under the same constraints.” A checkpoint can suggest how to avoid a recurring mistake and when to reconsider that advice. It never grants new permissions. The Skills guide the agent; the bridge does not enforce these decisions.
 
 ## Installation modes
 
-- **Pi package:** Pi loads `dist/skills` from the manifest, even with `extensions: []`. Package filters apply, including `skills: []`. Use `pi install /absolute/path/to/pi-grow-loop` to try a local package.
+- **Pi package:** For Git instead of npm, use `pi install git:github.com/llblab/pi-grow-loop`. Pi loads `dist/skills` from the manifest, even with `extensions: []`. Package filters apply, including `skills: []`. Use `pi install /absolute/path/to/pi-grow-loop` to try a local package.
 - **Bare Pi extension:** place or symlink a checkout directly under `~/.pi/agent/extensions/` or a trusted project's `.pi/extensions/`. Pi discovers the extension there but does not automatically register its Skills. On startup and reload the bridge contributes `skills/` from Git, or `dist/skills/` from an unpacked npm package. Project installs are project-scoped.
 - **Other hosts:** copy the desired directories from `skills/` in Git or `dist/skills/` in the archive, including adjacent `references/`. The Markdown Skills themselves need neither Pi nor Node.
 

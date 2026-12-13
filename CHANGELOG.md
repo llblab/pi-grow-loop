@@ -4,6 +4,7 @@
 
 - `drying` now challenges planned work as well as existing complexity. When evidence changes, compare the current route with alternatives, including removing unnecessary investigation or agent overhead.
 - `while-true` applies justified plan corrections before selecting the next task. A verified plan change can stand on its own without code edits. Goals, required checks, read-only boundaries and control of continuation stay intact.
+- The README walks through a shared importer bottleneck from read-only investigation to bounded execution and an interruptible loop.
 
 ## 1.0.1: Corrective Checkpoints
 
