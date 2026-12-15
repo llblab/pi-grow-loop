@@ -25,6 +25,10 @@ Reconcile the plan before selecting planned work. If evidence challenges the rou
 3. For `A + B`, apply complementary criteria to one result; do not execute the task twice. For `A then B`, use A's verified output only when it satisfies B's inputs and preconditions. Never treat a proposal as approval. Keep one execution owner, preserve all applicable restrictions and stop at conflicting requirements that affect the next action. Review-only stays read-only.
 4. Reuse evidence only for the same question and unchanged relevant inputs. Integrate findings, reconcile contradictions and label unresolved differences. Example: for a dependency review plus a cost analysis, trace the same dependency once, assess both ownership and change cost, then return one recommendation. No delegation is implied.
 
+### When repetition is scoped inside the task
+
+For `while true(loop(A + B))`, select one outcome before applying the repeated methods. Hand off its identity, acceptance checks and remaining evidence gap with the parent scope. On a resumed inner pass, revalidate that same outcome instead of selecting other work. If it is stale or no longer authorized, stop and report why. Each pass still validates one cohort; only an explicit outer repetition can reopen task selection.
+
 ## Assemble one validation cohort
 
 Choose in order: explicit user direction, safety or correctness exposed by reality, project priority, plan order, then risk reduction. Prefer a quick unblocker at equal priority. Execute local actionable work or safe preparation that still reduces a gated risk. Name the exact missing human decision, environment, upstream change or approval for other work. Proceed without preference checks when the safe next step is clear.

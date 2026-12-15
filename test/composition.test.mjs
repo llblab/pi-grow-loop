@@ -7,6 +7,17 @@ const read = file => readFileSync(new URL(file, root), 'utf8');
 const names = ['loop', 'while-true', 'grow', 'drying'];
 const operators = new Set(['loop', 'while-true']);
 
+test('nested repetition preserves selection and shares one continuation decision', () => {
+  const worker = read('while-true/SKILL.md');
+  const loop = read('loop/SKILL.md');
+  assert.match(worker, /revalidate that same outcome instead of selecting other work/);
+  assert.match(worker, /only an explicit outer repetition can reopen task selection/);
+  assert.match(loop, /repeat only the selected outcome, then stop/);
+  assert.match(loop, /both scopes and the active level in one checkpoint/);
+  assert.match(loop, /after verified local completion.*fresh selection/);
+  assert.match(loop, /Never treat a stall, blocker or user stop as completion/);
+});
+
 test('strategic drying challenges the route without taking over execution', () => {
   const [, header, body] = read('drying/SKILL.md').split(/^---$/m);
   assert.match(header, /strategic reflection/);

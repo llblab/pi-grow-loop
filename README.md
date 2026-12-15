@@ -46,6 +46,16 @@ A useful result might show fewer lookups for duplicate rows, unchanged behavior 
 
 > while true grow + drying loop: Continue the import work in BACKLOG.md. Keep the same constraints. Stop when the acceptance checks pass, progress stalls or a data-policy decision is needed. Leave a checkpoint after each pass.
 
+### What repeats?
+
+Use the same import goal and checks above. Parentheses clarify intent; they aren't a command language.
+
+- `loop(while true(grow + drying))` — reconsider the backlog after each pass.
+- `while true((grow drying) loop)` — stay on the selected lookup problem across passes, then stop even if other items remain.
+- `loop(while true(loop(grow + drying)))` — stay on that problem until verified, then consider another backlog item. If the lookup count stalls without fresh evidence, stop rather than skipping to another item.
+
+All levels share one checkpoint and at most one follow-up. You can also describe the scope in plain language.
+
 To redirect: “Pause the performance work. Explain the cross-tenant case before editing anything else.”
 
 ## Prompt guide

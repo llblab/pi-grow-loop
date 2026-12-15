@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0: Scoped repetition
+
+- Grouping now distinguishes repeating task selection from refining one selected outcome. Combine both to return to the plan only after the current outcome passes its checks.
+- Nested loops share one checkpoint and at most one visible follow-up. A stall, blocker or user stop cannot silently advance the plan.
+
 ## 1.1.0: Strategic Reflection
 
 - `drying` now challenges planned work as well as existing complexity. When evidence changes, compare the current route with alternatives, including removing unnecessary investigation or agent overhead.

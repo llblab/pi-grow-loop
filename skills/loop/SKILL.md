@@ -16,6 +16,12 @@ Decide once after each bounded pass: request one visible successor or stop with 
 - Without explicit loop intent, one coherent deliverable stays one-shot even if it takes many steps. Only choose repeated passes for delegated work with independently useful validation boundaries. A standalone skill ends at its handoff.
 - Lock the user's scope, objective, selected method(s), constraints and any authoritative work source returned by the executor. Load only relevant instructions from advertised locations. Missing or ambiguous explicit method or scope: stop and request the missing input. Never substitute the default worker.
 
+## Respect explicit grouping
+
+Read parentheses as scope, not extra schedulers. In `loop(while true(A + B))` repeat selection from the plan. In `while true((A B) loop)` (equivalently `while true(loop(A + B))`) repeat only the selected outcome, then stop. Adjacent complementary methods in that group share one result.
+
+For `loop(while true(loop(A + B)))`, keep both scopes and the active level in one checkpoint. Decide once across all levels: continue the inner outcome if justified, or after verified local completion let the outer loop consider fresh selection on the next pass. Never treat a stall, blocker or user stop as completion. Apply the same progress and stop tests across transitions; switching levels alone is not progress.
+
 ## Evaluate the handoff
 
 Use the native result. Compare substantive changes, evidence, remaining work and blockers to the last checkpoint. A justified rejection, narrower uncertainty, repaired plan or stronger validation can be progress without an edit. Rephrasing work, rereading unchanged evidence or replaying the same check without cause is not progress. Do not repeat a rejected proposal without new evidence.

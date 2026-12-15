@@ -1,6 +1,6 @@
 {
   "name": "@llblab/pi-grow-loop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": false,
   "description": "Compose four portable Agent Skills in Pi: grow, drying, while-true and loop. Includes a registration-only extension.",
   "keywords": [
