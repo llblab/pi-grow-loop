@@ -24,9 +24,9 @@ Run `/reload` in an existing session. Check that `grow`, `drying`, `while-true` 
 
 No backlog is needed for a self-contained request. For planned work, name the source of truth if there is more than one plausible plan.
 
-Try `/looper` to discover a worthwhile outcome, `/looper BACKLOG.md` to prepare the next justified candidate in a release-oriented project, or `/looper Improve importer latency` to keep a narrower goal. The [template](dist/prompts/looper.md) expands to `while-true(loop(grow + drying))`. It can take several verified passes to finish that outcome. It does not drain the backlog or authorize publication.
+Use the four Skills directly, for example: `while-true(loop(grow, drying)) Improve importer latency`. A comma orders both loading and execution: finish one stage before reading the next. Only a host with a compatible continuation tool can start another turn automatically.
 
-The package declares the native template in `pi.prompts`. Set `"prompts": []` on its package entry to keep the Skills without the prompt. When moving to Pi Kit, use its installer or disable this prompt before enabling the kit template. Pi keeps the first template on a name collision. Neither package needs to overwrite a personal template.
+**Upgrading from 1.3.0:** This package no longer installs a `/looper` template. [Pi Kit](https://github.com/llblab/pi-kit) owns that workflow and bundles the Skills with review and continuation capabilities. An old prompt exclusion on this package is harmless.
 
 **Before leaving a task unattended:** the Pi extension only registers resources. It provides no scheduler, tools or background process. [Automatic continuation needs host support](#when-does-the-agent-continue). Coming from 0.10.0? [Read the migration notes first](#upgrading-from-0100).
 
@@ -55,7 +55,7 @@ A useful result might show fewer lookups for duplicate rows, unchanged behavior 
 Use the same import goal and checks above. Parentheses clarify intent; they aren't a command language.
 
 - `loop(while true(grow + drying))` — reconsider the backlog after each pass.
-- `loop(while true(grow + drying) then re-review)` — if that review method is available, validate one integrated change set, then review that exact result separately, read-only. Findings go back for assessment, not automatic repair. Only the outer loop decides whether to continue.
+- `loop(while-true(grow, drying), re-review)` — if that review method is available, validate one integrated change set, then review that exact result separately, read-only. Findings go back for assessment, not automatic repair. Only the outer loop decides whether to continue.
 - `while true((grow drying) loop)` — stay on the selected lookup problem across passes, then stop even if other items remain.
 - `loop(while true(loop(grow + drying)))` — stay on that problem until verified, then consider another backlog item. If the lookup count stalls without fresh evidence, stop rather than skipping to another item.
 
@@ -72,8 +72,8 @@ To redirect: “Pause the performance work. Explain the cross-tenant case before
 | [While True](dist/skills/while-true/SKILL.md) — execute one bounded pass | `while true: complete the next independent fixes in BACKLOG.md and validate them together` |
 | [Loop](dist/skills/loop/SKILL.md) — repeat a method with a stop condition | `drying loop: simplify the parser until no further change pays for itself; preserve the API` |
 
-- **`A + B`** applies two perspectives to one result. It does not run the task twice.
-- **`A then B`** (or `A, B` between methods) orders stages. The second stage needs verified inputs and permission of its own. A proposal is not approval.
+- **`A + B`** applies two perspectives to one result without imposing an order.
+- **`A, B`** loads A first. Load B only once A has handed off verified inputs and B has permission to proceed. A proposal is not approval.
 - **`while true` alone is one pass**, even if it includes several tasks. Add `loop` to request repetition. To select a Skill explicitly in Pi, try `/skill:while-true advance BACKLOG.md`.
 
 ### When should the plan change?
@@ -95,7 +95,7 @@ Resume manually with “Continue from the import checkpoint under the same const
 ## Installation modes
 
 - **Pi package:** For Git instead of npm, use `pi install git:github.com/llblab/pi-grow-loop`. Pi loads `dist/skills` from the manifest, even with `extensions: []`. Package filters apply, including `skills: []`. Use `pi install /absolute/path/to/pi-grow-loop` to try a local package.
-- **Bare Pi extension:** place or symlink a checkout directly under `~/.pi/agent/extensions/` or a trusted project's `.pi/extensions/`. Pi discovers the extension there but does not automatically register its Skills. On startup and reload the bridge contributes Skills only, from source or from the unpacked distribution. Use a package install for the native template. Project installs are project-scoped.
+- **Bare Pi extension:** place or symlink a checkout directly under `~/.pi/agent/extensions/` or a trusted project's `.pi/extensions/`. Pi discovers the extension there but does not automatically register its Skills. On startup and reload the bridge contributes Skills only, from source or from the unpacked distribution. Project installs are project-scoped.
 - **Other hosts:** copy the desired directories from `skills/` in Git or `dist/skills/` in the archive, including adjacent `references/`. The Markdown Skills themselves need neither Pi nor Node.
 
 Choose one owner for each Skill. If a bundle already supplies these names, update or filter the bundle instead of adding another copy. Check Pi's startup diagnostics for collisions.

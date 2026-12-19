@@ -9,7 +9,7 @@ const files = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
   .map(item => relative(dir, join(item.parentPath, item.name))).sort();
 
 if (process.argv.includes("--check")) {
-  const expected = [entry, join("prompts", "looper.md"), ...files("skills").map(file => join("skills", file))];
+  const expected = [entry, ...files("skills").map(file => join("skills", file))];
   assert.deepEqual(files("dist"), expected, "File inventory differs; run npm run build");
   for (const file of expected) {
     const source = file === entry ? "index.js" : file;
@@ -22,7 +22,6 @@ if (process.argv.includes("--check")) {
   try {
     mkdirSync(join(candidate, "pi-grow-loop"), { recursive: true });
     cpSync("index.js", join(candidate, entry));
-    cpSync("prompts", join(candidate, "prompts"), { recursive: true });
     cpSync("skills", join(candidate, "skills"), { recursive: true });
     if (existsSync("dist")) renameSync("dist", previous);
     renameSync(candidate, "dist");

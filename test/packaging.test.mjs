@@ -32,7 +32,7 @@ function installArchive(temp) {
 
   const files = pack.files.map(file => file.path).sort();
   assert.deepEqual(files.filter(path => path.endsWith("/SKILL.md")), all.map(name => `dist/skills/${name}/SKILL.md`));
-  const expected = ["package.json", "README.md", "LICENSE", "CHANGELOG.md", "dist/pi-grow-loop/index.js", "dist/prompts/looper.md",
+  const expected = ["package.json", "README.md", "LICENSE", "CHANGELOG.md", "dist/pi-grow-loop/index.js",
     ...readdirSync("skills", { recursive: true, withFileTypes: true })
       .filter(entry => entry.isFile())
       .map(entry => "dist/" + join(entry.parentPath, entry.name).split(sep).join("/"))];
@@ -43,7 +43,7 @@ function installArchive(temp) {
   const shipped = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   assert.deepEqual(shipped.pi.extensions, ["./dist/pi-grow-loop/index.js"]);
   assert.deepEqual(shipped.pi.skills, ["./dist/skills"]);
-  assert.deepEqual(shipped.pi.prompts, ["./dist/prompts/looper.md"]);
+  assert.equal(shipped.pi.prompts, undefined);
   for (const file of files) {
     if (file !== "package.json") assert.deepEqual(readFileSync(join(root, file)), readFileSync(file), file);
   }
@@ -67,7 +67,7 @@ test("Pi session discovery without a scheduler or model call", async t => {
 
   async function check(label, {
     scope = "user", config = {}, projectConfig, expected = all, source = false,
-    linked = false, trusted = true, bridge = true, prompt = scope === "managed" || Boolean(config.packages || (scope === "project" && projectConfig?.packages)),
+    linked = false, trusted = true, bridge = true,
   } = {}) {
     await t.test(label, async () => {
       const fixture = await mkdtemp(join(home, "case-"));
@@ -115,8 +115,7 @@ test("Pi session discovery without a scheduler or model call", async t => {
           }
           const templates = loader.getPrompts();
           assert.deepEqual(templates.diagnostics, []);
-          assert.deepEqual(templates.prompts.map(p => p.name), prompt ? ["looper"] : [], phase);
-          if (prompt) assert.equal(templates.prompts[0].content.trim(), "while-true(loop(grow + drying))\n\n$ARGUMENTS");
+          assert.deepEqual(templates.prompts, [], phase);
           const { skills, diagnostics } = loader.getSkills();
           assert.deepEqual(diagnostics, []);
           assert.deepEqual(skills.map(s => s.name).sort(), expected, phase);
@@ -153,8 +152,8 @@ test("Pi session discovery without a scheduler or model call", async t => {
   await check("manifest only, extension disabled", {
     scope: "managed", config: { packages: [{ source: "./packages/gl", extensions: [] }] }, bridge: false,
   });
-  await check("managed prompt exclusion preserves Skills", {
-    scope: "managed", config: { packages: [{ source: "./packages/gl", prompts: [] }] }, prompt: false,
+  await check("legacy prompt exclusion preserves Skills", {
+    scope: "managed", config: { packages: [{ source: "./packages/gl", prompts: ["-dist/prompts/looper.md"] }] },
   });
   await check("managed installation", { scope: "managed", config: { packages: ["./packages/gl"] } });
   await check("managed package respects empty filter", {

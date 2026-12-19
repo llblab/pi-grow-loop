@@ -9,6 +9,8 @@ description: >
 
 Make as much useful, verified progress as fits one attributable pass. Do not stop at the first small success when more independent work safely fits. Do not start a second cohort. The caller owns continuation beyond the pass.
 
+For a comma sequence, load and apply one Skill at a time, left to right. Read the enclosing operator first. In `while-true(A, loop(B, C))`, finish A before loading the inner operator, then validate B's result before loading C. Do not prefetch later Skills or batch their reads. Stop at an unmet prerequisite. On resumption reuse current instructions and continue at the saved stage, not the beginning.
+
 ## Establish the work
 
 Bind scope, outcome, permissions, constraints and acceptance evidence. Reality outranks stale plans. Read only the relevant project instructions, current changes, materials and checks. Separate observations, assumptions, follow-ups and research needs. Do not invent tasks or harvest unrelated work.
@@ -28,7 +30,7 @@ For sustained work from a project backlog, target the best justified next releas
 
 1. Identify the smallest independently useful outcomes, ordering constraints and the check that could falsify each. Keep a coherent change intact. Do not equate tasks with files, tools, agents or skills.
 2. Select only methods needed for the result, from their advertised purpose. Load the selected instructions from their declared locations, not the whole catalogue. A named missing method requires clarification, not silent substitution. A missing optional aid need not block an independently valid approach.
-3. For `A + B`, apply complementary criteria to one result; do not execute the task twice. For `A then B` (also `A, B` between methods, not punctuation in task text), use A's verified output only when it satisfies B's inputs and preconditions. Never treat a proposal as approval. Keep one execution owner, preserve all applicable restrictions and stop at conflicting requirements that affect the next action. Review-only stays read-only.
+3. For `A + B`, apply complementary criteria to one result without prescribing order; do not execute the task twice. For `A, B` (between methods, not punctuation in task text), use A's verified output only when it satisfies B's inputs and preconditions. Never treat a proposal as approval. Keep one execution owner, preserve all applicable restrictions and stop at conflicting requirements that affect the next action. Review-only stays read-only.
 4. Reuse evidence only for the same question and unchanged relevant inputs. Integrate findings, reconcile contradictions and label unresolved differences. Example: for a dependency review plus a cost analysis, trace the same dependency once, assess both ownership and change cost, then return one recommendation. No delegation is implied.
 
 ### When repetition is scoped inside the task

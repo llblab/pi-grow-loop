@@ -23,9 +23,19 @@ test('one release outcome can span dependent cohorts without granting publicatio
   assert.match(worker, /work source tells you where to look, not when to stop/);
   assert.match(worker, /next release candidate[\s\S]*validate the integrated candidate.*unless separately authorized/);
   assert.match(worker, /A cohort is a validation boundary.*dependent work into later passes/);
-  assert.match(worker, /A then B.*A, B.*not punctuation in task text/);
+  assert.match(worker, /A, B.*not punctuation in task text/);
   assert.match(read('loop/SKILL.md'), /comma between methods.*satisfied prerequisites/);
   assert.match(read('drying/SKILL.md'), /old verdict covers only the reviewed state/);
+});
+
+test('commas gate instruction loading as well as work, including nested stages', () => {
+  const worker = read('while-true/SKILL.md');
+  assert.match(worker, /one Skill at a time, left to right.*enclosing operator first/);
+  assert.match(worker, /finish A before loading the inner operator.*validate B's result before loading C/);
+  assert.match(worker, /Do not prefetch.*saved stage/);
+  const loop = read('loop/SKILL.md');
+  assert.match(loop, /one Skill at a time, left to right.*Do not prefetch.*Reuse current instructions/);
+  assert.match(loop, /revalidate the change and recheck affected findings/);
 });
 
 test('strategic drying challenges the route without taking over execution', () => {

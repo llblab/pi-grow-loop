@@ -11,7 +11,7 @@ Decide once after each bounded pass: request one visible successor or stop with 
 
 ## Select and lock
 
-- Honor explicit intent first. `X loop` repeats X, not the last unrelated workflow. A trailing `loop` applies to the whole combined pass (`while true grow + drying loop` uses one executor and two perspectives), unless the user narrows it. `+` combines methods on the same result; `then` (or a comma between methods) sequences stages only across satisfied prerequisites and approvals. Natural language works too. Ask if grouping changes permissions or the outcome and is genuinely unclear.
+- Honor explicit intent first. `X loop` repeats X, not the last unrelated workflow. A trailing `loop` applies to the whole combined pass (`while true grow + drying loop` uses one executor and two perspectives), unless the user narrows it. `+` combines perspectives without ordering them. Use a comma between methods for ordered stages. Load and apply one Skill at a time, left to right, only across satisfied prerequisites and approvals. Do not prefetch or batch later reads. Reuse current instructions on resumption. Interpret older `then` requests as ordinary sequencing. Natural language works too. Ask if grouping changes permissions or the outcome and is genuinely unclear.
 - `grow loop` advances the scoped goal, not open-ended ideation. For planned delivery use a matching executor when available. `drying loop` (also `active drying loop`) repeats refinement without alternating into growth. `while true loop` repeats bounded execution. Preserve each method's work source; never impose a backlog.
 - Without explicit loop intent, one coherent deliverable stays one-shot even if it takes many steps. Only choose repeated passes for delegated work with independently useful validation boundaries. A standalone skill ends at its handoff.
 - Lock the user's scope, objective, selected method(s), constraints and any authoritative work source returned by the executor. Load only relevant instructions from advertised locations. Missing or ambiguous explicit method or scope: stop and request the missing input. Never substitute the default worker.
@@ -24,7 +24,7 @@ For `loop(while true(loop(A + B)))`, keep both scopes and the active level in on
 
 ## Evaluate the handoff
 
-Evaluate the whole grouped pass, not each stage. In `loop(A then review)`, wait for A's verified result and the requested separate read-only review before considering continuation. Stop at an unmet prerequisite or interruption. Findings do not authorize fixes.
+Evaluate the whole grouped pass, not each stage. In `loop(A, review)`, wait for A's verified result and the requested separate read-only review before considering continuation. Stop at an unmet prerequisite or interruption. Findings do not authorize fixes. If authorized refinement changes the reviewed result, revalidate the change and recheck affected findings before declaring completion.
 
 Use the native result. Compare substantive changes, evidence, remaining work and blockers to the last checkpoint. A justified rejection, narrower uncertainty, repaired plan or stronger validation can be progress without an edit. Rephrasing work, rereading unchanged evidence or replaying the same check without cause is not progress. Do not repeat a rejected proposal without new evidence.
 

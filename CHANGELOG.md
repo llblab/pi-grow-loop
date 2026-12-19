@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1: Keep template ownership in Pi Kit
+
+- Remove the standalone `/looper` shortcut introduced in 1.3.0 to avoid a name collision. Use the four Skills directly or install Pi Kit for the integrated workflow. Existing prompt exclusions are harmless.
+- Commas order Skill loading as well as execution. Finish one stage before reading the next, including inside nested compositions. Recheck affected findings after refinement.
+
 ## 1.3.0: One outcome across verified passes
 
 - Use `/looper` alone, with a work source or with a specific goal. The basic template is a filterable package resource. Exclude it with `"prompts": []` to keep the Skills and use a different template.
