@@ -18,6 +18,16 @@ test('nested repetition preserves selection and shares one continuation decision
   assert.match(loop, /Never treat a stall, blocker or user stop as completion/);
 });
 
+test('one release outcome can span dependent cohorts without granting publication', () => {
+  const worker = read('while-true/SKILL.md');
+  assert.match(worker, /work source tells you where to look, not when to stop/);
+  assert.match(worker, /next release candidate[\s\S]*validate the integrated candidate.*unless separately authorized/);
+  assert.match(worker, /A cohort is a validation boundary.*dependent work into later passes/);
+  assert.match(worker, /A then B.*A, B.*not punctuation in task text/);
+  assert.match(read('loop/SKILL.md'), /comma between methods.*satisfied prerequisites/);
+  assert.match(read('drying/SKILL.md'), /old verdict covers only the reviewed state/);
+});
+
 test('strategic drying challenges the route without taking over execution', () => {
   const [, header, body] = read('drying/SKILL.md').split(/^---$/m);
   assert.match(header, /strategic reflection/);

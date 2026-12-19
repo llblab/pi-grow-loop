@@ -21,6 +21,8 @@ Select from intent; state the mode only when it prevents ambiguity. Mode selects
 - **Guard — during growth:** compare proposed abstractions, state owners, dependencies, extension points and configuration knobs with a simpler adequate form. Each addition must name the present requirement it satisfies. Stay within the feature's affected closure; do not derail delivery or reopen settled decisions without new evidence.
 - **Refinement — after growth:** find and implement the strongest justified improvements in the requested project or subsystem when authorized. Work in coherent, independently verifiable slices, not a repository-wide rewrite. Without an explicit target, use the active project's current work as the boundary and say so.
 
+After review, distinguish defects from avoidable complexity. In authorized execution, test the finding against the current result. A missing shared invariant or check may be cheaper than several local fixes. Revalidate affected guarantees after any change; the old verdict covers only the reviewed state.
+
 An audit applies either mode without mutations. Neither mode requires changes when the existing design wins.
 
 ## Strategic reflection

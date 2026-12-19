@@ -18,16 +18,22 @@ Bind scope, outcome, permissions, constraints and acceptance evidence. Reality o
 
 Reconcile the plan before selecting planned work. If evidence challenges the route, apply justified revisions within your authority before choosing the next task. Close what is satisfied, narrow, split or retarget what changed, defer lower priorities, and identify gates. Preserve the same owner across passes unless user direction or verified ownership changes. An empty plan is not permission to expand scope.
 
+## Choose the outcome, not the first checkbox
+
+A work source tells you where to look, not when to stop. With no target, inspect the active project's priorities and concrete failures for a worthwhile outcome. With a specific request, keep that scope. A version identifies a milestone, not permission to publish. Never infer a mandate from an empty or conflicting plan.
+
+For sustained work from a project backlog, target the best justified next release candidate when the project has a release boundary, otherwise one coherent user outcome. Compare value, dependencies, risk and cost against doing less. Include the changes needed to make the result useful together; exclude unrelated wins. Define completion before dividing it into passes. For example, an importer fix is not release-ready if compatibility, documentation or required version and history updates remain unchecked. Reconcile open work and validate the integrated candidate. Stop before external delivery unless separately authorized.
+
 ## Decompose and compose
 
 1. Identify the smallest independently useful outcomes, ordering constraints and the check that could falsify each. Keep a coherent change intact. Do not equate tasks with files, tools, agents or skills.
 2. Select only methods needed for the result, from their advertised purpose. Load the selected instructions from their declared locations, not the whole catalogue. A named missing method requires clarification, not silent substitution. A missing optional aid need not block an independently valid approach.
-3. For `A + B`, apply complementary criteria to one result; do not execute the task twice. For `A then B`, use A's verified output only when it satisfies B's inputs and preconditions. Never treat a proposal as approval. Keep one execution owner, preserve all applicable restrictions and stop at conflicting requirements that affect the next action. Review-only stays read-only.
+3. For `A + B`, apply complementary criteria to one result; do not execute the task twice. For `A then B` (also `A, B` between methods, not punctuation in task text), use A's verified output only when it satisfies B's inputs and preconditions. Never treat a proposal as approval. Keep one execution owner, preserve all applicable restrictions and stop at conflicting requirements that affect the next action. Review-only stays read-only.
 4. Reuse evidence only for the same question and unchanged relevant inputs. Integrate findings, reconcile contradictions and label unresolved differences. Example: for a dependency review plus a cost analysis, trace the same dependency once, assess both ownership and change cost, then return one recommendation. No delegation is implied.
 
 ### When repetition is scoped inside the task
 
-For `while true(loop(A + B))`, select one outcome before applying the repeated methods. Hand off its identity, acceptance checks and remaining evidence gap with the parent scope. On a resumed inner pass, revalidate that same outcome instead of selecting other work. If it is stale or no longer authorized, stop and report why. Each pass still validates one cohort; only an explicit outer repetition can reopen task selection.
+For `while true(loop(A + B))`, select one outcome before applying the repeated methods. A preceding inquiry may inform selection; resolve only uncertainties that could change it. A cohort is a validation boundary, not the entire outcome. Carry dependent work into later passes of that outcome. Hand off its identity, acceptance checks and remaining evidence gap with the parent scope. On a resumed inner pass, revalidate that same outcome instead of selecting other work. If it is stale or no longer authorized, stop and report why. Each pass still validates one cohort; only an explicit outer repetition can reopen task selection.
 
 ## Assemble one validation cohort
 
@@ -42,5 +48,5 @@ Batch independent low-coupling tasks by default when they share scope, source, r
 - Execute retained tasks one at a time. Run the cheapest focused check after each, before the next task. If it fails or coupling appears, stop adding work, isolate and correct or narrow the affected task. Reconcile plan changes as they arise.
 - For a recurring failure, trace the drift, fix its owner, add a narrow guard and record the boundary. Keep setup and public guidance aligned. Preserve unrelated work and established obligations.
 - Run proportional shared validation for the retained result. Attribute failures using focused evidence before adding work. Distinguish local checks from unrun live proof. Do not claim completion at an unverified boundary.
-- If a review follows this cohort, hand off the exact verified result, checks and limits. Keep that review separate and read-only; return findings to authorized execution for assessment, never auto-fix them. On failed validation or interruption, report the incomplete handoff instead of advancing.
+- When review is combined with execution, validate first even inside a `+` group. If a review follows this cohort, hand off the exact verified result, checks and limits. Keep that review separate and read-only; return findings to authorized execution for assessment, never auto-fix them. On failed validation or interruption, report the incomplete handoff instead of advancing.
 - Return the scope and work source, cohort and batching rationale, changes or findings, focused and shared evidence, plan transitions, highest-value feasible remainder or exact blocker. For open-ended work preserve a concrete stop condition. Stop on repeated unchanged evidence. A standalone invocation never schedules a successor.

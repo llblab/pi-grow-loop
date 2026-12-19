@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0: One outcome across verified passes
+
+- Use `/looper` alone, with a work source or with a specific goal. The basic template is a filterable package resource. Exclude it with `"prompts": []` to keep the Skills and use a different template.
+- A backlog can lead to a whole release candidate rather than its first task. Keep the outcome across validation boundaries, reconsider the route when evidence changes and stop before unauthorized publication.
+- Sequence methods with a comma or `then`. Review the verified result read-only; assess findings in authorized execution. Routine refinement no longer requires reading the full redesign procedure.
+
 ## 1.2.0: Scoped repetition
 
 - Grouping now distinguishes repeating task selection from refining one selected outcome. Combine both to return to the plan only after the current outcome passes its checks.
