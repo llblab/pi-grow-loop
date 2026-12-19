@@ -30,6 +30,24 @@ test('strategic drying challenges the route without taking over execution', () =
   assert.match(worker, /same owner across passes/);
 });
 
+test('a requested review consumes verified work without extending execution', () => {
+  const worker = read('while-true/SKILL.md');
+  assert.match(worker, /complementary criteria to one result/);
+  assert.match(worker, /shared validation[\s\S]*If a review follows.*verified result.*separate and read-only.*authorized execution.*never auto-fix/);
+  assert.match(worker, /failed validation or interruption.*instead of advancing/);
+  assert.match(read('loop/SKILL.md'), /whole grouped pass.*[\s\S]*review before considering continuation/);
+});
+
+test('routine guard is local; deeper refinement retains deletion and replay safeguards', () => {
+  const entry = read('drying/SKILL.md');
+  assert.match(entry, /routine guard[\s\S]*For refinement.*references\/refinement.md/);
+  const deep = read('drying/references/refinement.md');
+  assert.match(deep, /Unknown usage.*not deletion/);
+  assert.match(deep, /equal final state alone/);
+  assert.match(deep, /\]\(lenses\.md\)/);
+  assert.ok(read('drying/references/lenses.md').trim());
+});
+
 test('portable entrypoints expose their roles and resolve their own references', () => {
   for (const name of names) {
     const path = `${name}/SKILL.md`;

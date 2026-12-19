@@ -1,7 +1,7 @@
 ---
 name: grow
 description: >
-  Develop a project's useful capabilities in one scoped pass. Use for explicit Grow requests, finding bottlenecks, testing synergy between existing capabilities, or extracting more value from a requested change. Not generic backlog processing, cosmetic expansion or permission to invent features. A standalone pass does not schedule another.
+  Grow useful project capabilities: find bottlenecks, test synergy or improve a requested change. Not generic backlog work, cosmetic expansion or permission to invent features. One pass, no scheduling.
 ---
 
 # Grow
@@ -11,7 +11,7 @@ Find the smallest change that lets someone achieve a materially better outcome. 
 ## Choose the pass
 
 - **Discovery:** Investigate an opportunity. Return evidence, a falsifiable hypothesis and the cheapest decisive probe. Analysis alone never authorizes implementation.
-- **Cultivation:** Deliver an authorized capability. Start from the requested outcome or highest governing priority, not an easier opportunity. For planned work reconcile the governing source, respect dependencies, check independent items individually before shared validation and update remaining work. If an executor already owns this, use its choice and evidence rather than building another plan.
+- **Cultivation:** Deliver an authorized capability. Use the executor's selected outcome and evidence. When working alone, follow the request or highest governing priority, reconcile planned work, respect dependencies, check independent items before shared validation and update remaining work.
 - **Augmentation:** Within an existing task, look for a higher-value way to achieve it. Stay inside its affected boundary. Do not reopen settled decisions or add an unrelated deliverable.
 
 Use the active scope, evidence, project constraints and permissions. If no meaningful objective is recoverable, ask for it. No backlog or specific external workflow is required to investigate a concrete need. Keep review-only work read-only.

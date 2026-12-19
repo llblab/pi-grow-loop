@@ -51,6 +51,7 @@ A useful result might show fewer lookups for duplicate rows, unchanged behavior 
 Use the same import goal and checks above. Parentheses clarify intent; they aren't a command language.
 
 - `loop(while true(grow + drying))` — reconsider the backlog after each pass.
+- `loop(while true(grow + drying) then re-review)` — if that review method is available, validate one integrated change set, then review that exact result separately, read-only. Findings go back for assessment, not automatic repair. Only the outer loop decides whether to continue.
 - `while true((grow drying) loop)` — stay on the selected lookup problem across passes, then stop even if other items remain.
 - `loop(while true(loop(grow + drying)))` — stay on that problem until verified, then consider another backlog item. If the lookup count stalls without fresh evidence, stop rather than skipping to another item.
 

@@ -2,7 +2,7 @@
 name: loop
 meta: true
 description: >
-  Meta-skill for visible, interruptible repetition of a skill or composition, e.g. grow loop, drying loop, while true loop or review loop. Owns continuation and stopping, not domain work. Also use for delegated outcomes that benefit from distinct validated passes and opportunities to redirect. Never infer a loop from a standalone skill, quoted example, code loop or question about loops.
+  Meta-skill for visible, interruptible repetition (grow loop, drying loop, while true loop, review loop) or delegated outcomes needing distinct validated passes. Owns continuation and stopping. Not standalone calls, quotes, code loops or questions about loops.
 ---
 
 # Loop
@@ -12,7 +12,7 @@ Decide once after each bounded pass: request one visible successor or stop with 
 ## Select and lock
 
 - Honor explicit intent first. `X loop` repeats X, not the last unrelated workflow. A trailing `loop` applies to the whole combined pass (`while true grow + drying loop` uses one executor and two perspectives), unless the user narrows it. `+` combines methods on the same result; `then` sequences stages only across satisfied prerequisites and approvals. Natural language works too. Ask if grouping changes permissions or the outcome and is genuinely unclear.
-- `grow loop` advances the scoped development goal. For a maintained plan, preserve productive execution: reconcile it against reality, batch independent work with focused checks and validate together. Apply a matching execution skill when available; leave source selection, batching and individual checks to it rather than running a second pass. Do not turn planned delivery into open-ended ideation. `drying loop` (also `active drying loop`) repeats refinement, without alternating into growth. `while true loop` repeats bounded execution. Other methods keep their own work sources; no artificial backlog.
+- `grow loop` advances the scoped goal, not open-ended ideation. For planned delivery use a matching executor when available. `drying loop` (also `active drying loop`) repeats refinement without alternating into growth. `while true loop` repeats bounded execution. Preserve each method's work source; never impose a backlog.
 - Without explicit loop intent, one coherent deliverable stays one-shot even if it takes many steps. Only choose repeated passes for delegated work with independently useful validation boundaries. A standalone skill ends at its handoff.
 - Lock the user's scope, objective, selected method(s), constraints and any authoritative work source returned by the executor. Load only relevant instructions from advertised locations. Missing or ambiguous explicit method or scope: stop and request the missing input. Never substitute the default worker.
 
@@ -23,6 +23,8 @@ Read parentheses as scope, not extra schedulers. In `loop(while true(A + B))` re
 For `loop(while true(loop(A + B)))`, keep both scopes and the active level in one checkpoint. Decide once across all levels: continue the inner outcome if justified, or after verified local completion let the outer loop consider fresh selection on the next pass. Never treat a stall, blocker or user stop as completion. Apply the same progress and stop tests across transitions; switching levels alone is not progress.
 
 ## Evaluate the handoff
+
+Evaluate the whole grouped pass, not each stage. In `loop(A then review)`, wait for A's verified result and the requested separate read-only review before considering continuation. Stop at an unmet prerequisite or interruption. Findings do not authorize fixes.
 
 Use the native result. Compare substantive changes, evidence, remaining work and blockers to the last checkpoint. A justified rejection, narrower uncertainty, repaired plan or stronger validation can be progress without an edit. Rephrasing work, rereading unchanged evidence or replaying the same check without cause is not progress. Do not repeat a rejected proposal without new evidence.
 

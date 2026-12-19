@@ -2,7 +2,7 @@
 name: while-true
 meta: true
 description: >
-  Meta-skill for “while true”: decompose a scoped outcome, compose relevant methods and execute one bounded validation cohort. Use to advance a backlog, reconcile a plan against reality or integrate several requested perspectives into one result. Not a scheduler; standalone work ends after one pass.
+  Meta-skill for “while true”: reconcile a plan, advance a backlog or decompose a request and integrate perspectives in one validated cohort. No scheduling.
 ---
 
 # While True
@@ -42,4 +42,5 @@ Batch independent low-coupling tasks by default when they share scope, source, r
 - Execute retained tasks one at a time. Run the cheapest focused check after each, before the next task. If it fails or coupling appears, stop adding work, isolate and correct or narrow the affected task. Reconcile plan changes as they arise.
 - For a recurring failure, trace the drift, fix its owner, add a narrow guard and record the boundary. Keep setup and public guidance aligned. Preserve unrelated work and established obligations.
 - Run proportional shared validation for the retained result. Attribute failures using focused evidence before adding work. Distinguish local checks from unrun live proof. Do not claim completion at an unverified boundary.
+- If a review follows this cohort, hand off the exact verified result, checks and limits. Keep that review separate and read-only; return findings to authorized execution for assessment, never auto-fix them. On failed validation or interruption, report the incomplete handoff instead of advancing.
 - Return the scope and work source, cohort and batching rationale, changes or findings, focused and shared evidence, plan transitions, highest-value feasible remainder or exact blocker. For open-ended work preserve a concrete stop condition. Stop on repeated unchanged evidence. A standalone invocation never schedules a successor.
